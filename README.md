@@ -1,12 +1,12 @@
 <img src="assets/hero.svg" alt="Two figures for the same question. Two AI models answered 1,194.10 euros. The correct figure is 5,589.80 euros." width="100%">
 
-# Can you trust a figure written by AI?
+# Can you trust a figure written by AI, at the lowest cost?
 
 Ask an AI model "how much did we sell in May?" and it writes a database query, runs it and gives you an amount. It is fast and almost free. But a wrong amount looks exactly like a right one, and the model does not warn you.
 
-This project measures how often that happens, catches the errors before they reach a customer, and works out which setup is worth paying for.
+This project has two goals: catch the wrong figures before they reach a customer, and spend as little as possible on AI while doing it.
 
-**The result:** three inexpensive models that vote, with a person as backup, gave 20 right answers out of 20. The cheapest model alone gave 17.
+**The result:** three inexpensive models that vote, with a person as backup, gave 20 right answers out of 20. The cheapest model alone gave 17. For internal use, sending each question to the cheapest reliable model cut the cost of calls by about 24%, with the same 20 out of 20.
 
 ## 1. Test the models
 
@@ -37,6 +37,15 @@ We assumed that a wrong figure shown to a customer costs $50, and that asking an
 One call to the cheapest model costs about $0.0002. At that price, saving on calls makes no sense if it lets a $50 mistake through.
 
 The strongest model alone also scored 20 out of 20. We still chose the vote, because a single model gives no signal on the day it fails.
+
+**Cutting the AI bill.** Not every question needs the strongest model. Sending simple questions to the cheapest model, and the harder age questions to the strongest one, kept 20 right answers out of 20 and cut the cost of calls by about 24%. That suits an internal dashboard. The rule was written from these same 20 questions, so it still needs a fresh test.
+
+| For 1,000 questions | Right, out of 20 | Cost of calls |
+|---|---:|---:|
+| Strongest model every time | 20 | $0.39 |
+| **Cheapest reliable model for each question** | **20** | **$0.30** |
+
+These are list prices of 2 December 2026. The tests themselves ran on free plans.
 
 **When a model disappears.** We replayed the test without the strongest model. The same panel gave 15 right answers, 0 wrong, and passed 5 questions to an analyst. It answered less often, but never wrongly.
 
